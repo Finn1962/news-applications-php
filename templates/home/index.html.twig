@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+  Hello PostController!
+{% endblock %}
+
+{% block body %}
+  <ul>
+    {% for post in posts %}
+      <li>
+        <div>
+          <p>
+            {{ post.title }}
+          </p>
+          <p>
+            {{ post.content }}
+          </p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

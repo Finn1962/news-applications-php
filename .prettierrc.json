@@ -1,0 +1,28 @@
+{
+  "plugins": [
+    "@prettier/plugin-php",
+    "@zackad/prettier-plugin-twig"
+  ],
+  "printWidth": 100,
+  "tabWidth": 4,
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": "*.php",
+      "options": {
+        "phpVersion": "8.3",
+        "braceStyle": "per-cs",
+        "trailingCommaPHP": true
+      }
+    },
+    {
+      "files": "*.twig",
+      "options": {
+        "tabWidth": 2,
+        "twigSingleQuote": true,
+        "twigAlwaysBreakObjects": true,
+        "twigFollowOfficialCodingStandards": true
+      }
+    }
+  ]
+}

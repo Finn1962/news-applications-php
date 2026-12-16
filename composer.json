@@ -7,14 +7,23 @@
         "php": ">=8.4",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "doctrine/doctrine-bundle": "^3.4",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
+        "doctrine/orm": "^3.8",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "8.2.*",
+        "symfony/monolog-bundle": "^4.1",
+        "symfony/password-hasher": "8.2.*",
         "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/validator": "8.2.*",
         "symfony/yaml": "8.2.*"
     },
     "require-dev": {
+        "symfony/maker-bundle": "^1.68"
     },
     "config": {
         "allow-plugins": {
