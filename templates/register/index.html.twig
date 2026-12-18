@@ -25,15 +25,7 @@
       value="{{ oldInputs.confirmPassword|default('') }}"
     />
 
-    <label for="role">Role</label>
-    <select id="role" name="role">
-      <option value="user">
-        User
-      </option>
-      <option value="admin">
-        Admin
-      </option>
-    </select>
+    <input type="hidden" name="_token" value="{{ csrf_token('register-token') }}" />
 
     <button type="submit">Create</button>
   </form>

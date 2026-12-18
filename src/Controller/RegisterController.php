@@ -20,7 +20,7 @@ final class RegisterController extends AbstractController
 {
     public function __construct(private readonly LoggerInterface $logger) {}
 
-    #[Route('', name: 'app_register_new', methods: ['GET'])]
+    #[Route('', name: 'app_register', methods: ['GET'])]
     public function new(): Response
     {
         return $this->render('register/index.html.twig');
@@ -34,22 +34,22 @@ final class RegisterController extends AbstractController
         ValidatorInterface $validator,
         ValidationErrorFormatter $errorFormater,
     ): Response {
+        $submittedToken = (string) $request->request->get('_token');
+
+        if (!$this->isCsrfTokenValid('register-token', $submittedToken)) {
+            throw $this->createAccessDeniedException('CSRF token is invalid.');
+        }
+
         $dto = new RegisterDto(
             $request->request->get('username'),
             $request->request->get('password'),
             $request->request->get('confirmPassword'),
         );
 
-        $role = match ($request->request->get('role')) {
-            'user' => 'ROLE_USER',
-            'admin' => 'ROLE_ADMIN',
-        };
-
         $user = new User();
         $user->setUsername($dto->username);
         $passwordHash = $passwordHasher->hashPassword($user, $dto->password);
         $user->setPassword($passwordHash);
-        $user->setRoles([$role]);
 
         $valErrors = $validator->validate($dto);
         $valErrors->addAll($validator->validate($user));

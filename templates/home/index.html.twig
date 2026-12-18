@@ -5,16 +5,52 @@
 {% endblock %}
 
 {% block body %}
+  <a href="{{ path('app_login') }}">Login</a>
+  <a href="{{ path('app_register') }}">Register</a>
+  {% if is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_post_new') }}">New Post</a>
+  {% endif %}
+
   <ul>
     {% for post in posts %}
       <li>
         <div>
-          <p>
-            {{ post.title }}
-          </p>
+          <h1>
+            <a
+              href="{{
+              path(
+                'app_post',
+                {
+                  id: post.id
+                }
+              )
+              }}"
+            >
+              {{ post.title }}
+            </a>
+          </h1>
           <p>
             {{ post.content }}
           </p>
+
+          {% if post.imageName is not null %}
+            <img width="300" src="{{ asset('uploads/images/' ~ post.imageName) }}" />
+          {% endif %}
+
+          {% if is_granted('ROLE_ADMIN') %}
+            <a
+              href="{{
+              path(
+                'app_post_edit',
+                {
+                  id: post.id
+                }
+              )
+              }}"
+            >
+              Edit
+            </a>
+          {% endif %}
         </div>
       </li>
     {% endfor %}
