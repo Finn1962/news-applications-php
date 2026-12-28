@@ -11,12 +11,48 @@
     <a href="{{ path('app_post_new') }}">New Post</a>
   {% endif %}
 
-  <ul>
-    {% for post in posts %}
-      <li>
-        <div>
-          <h1>
+  <section class="msn-01" aria-label="Pinterest style pure CSS masonry gallery demo">
+    <div class="msn-01__wall">
+      {% for post in posts %}
+        <article class="msn-01__pin">
+          <figure style="--ar:3/4;--img:url({{ asset('uploads/images/' ~ post.imageName) }})">
+            <figcaption>
+              {{ post.content|slice(0, 100) }}
+            </figcaption>
+
+            {% if is_granted('ROLE_ADMIN') %}
+              <a
+                class="msn-01__edit"
+                href="{{
+                path(
+                  'app_post_edit',
+                  {
+                    id: post.id
+                  }
+                )
+                }}"
+              >
+                Edit
+              </a>
+            {% endif %}
+
             <a
+              class="msn-01__more"
+              href="{{
+              path(
+                'app_post',
+                {
+                  id: post.id
+                }
+              )
+              }}"
+            >
+              More
+            </a>
+          </figure>
+          <h3>
+            <a
+              class="msn-01__link"
               href="{{
               path(
                 'app_post',
@@ -28,31 +64,9 @@
             >
               {{ post.title }}
             </a>
-          </h1>
-          <p>
-            {{ post.content }}
-          </p>
-
-          {% if post.imageName is not null %}
-            <img width="300" src="{{ asset('uploads/images/' ~ post.imageName) }}" />
-          {% endif %}
-
-          {% if is_granted('ROLE_ADMIN') %}
-            <a
-              href="{{
-              path(
-                'app_post_edit',
-                {
-                  id: post.id
-                }
-              )
-              }}"
-            >
-              Edit
-            </a>
-          {% endif %}
-        </div>
-      </li>
-    {% endfor %}
-  </ul>
+          </h3>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
 {% endblock %}

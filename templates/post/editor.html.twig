@@ -24,11 +24,11 @@
       id="image"
       name="image"
       accept="image/*"
-      data-image-url="{{ asset('uploads/images/' ~ post.imageName) }}"
-      data-image-name="{{ post.imageName }}"
+      data-image-url="{{ asset('uploads/images/' ~ post.imageName ?? null) }}"
+      data-image-name="{{ post.imageName ?? null }}"
     />
 
-    {% if post.imageName is not null %}
+    {% if post.imageName is defined and post.imageName is not null %}
       <img src="{{ asset('uploads/images/' ~ post.imageName) }}" width="200" id="preview" />
     {% endif %}
 
