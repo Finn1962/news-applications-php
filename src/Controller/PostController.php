@@ -11,7 +11,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Post;
 use App\Service\ImageManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Throwable;
 
@@ -34,7 +33,7 @@ final class PostController extends AbstractController
         EntityManagerInterface $entityManager,
         ValidatorInterface $validator,
         ValidationErrorFormatter $errorFormater,
-        ImageManager $imagaeManager,
+        ImageManager $imageManager,
     ): Response {
         $submittedToken = (string) $request->request->get('_token');
 
@@ -51,7 +50,7 @@ final class PostController extends AbstractController
         $post->setContent($content);
 
         if (isset($file)) {
-            $imageName = $imagaeManager->upload($file);
+            $imageName = $imageManager->upload($file);
             $post->setImageName($imageName);
         }
 
@@ -95,18 +94,26 @@ final class PostController extends AbstractController
     )]
     public function update(
         EntityManagerInterface $entityManager,
-        int $id,
+        Post $post,
         Request $request,
         ValidatorInterface $validator,
         ValidationErrorFormatter $errorFormater,
+        ImageManager $imageManager,
     ): Response {
         $title = $request->request->get('title');
         $content = $request->request->get('content');
-
-        $post = $entityManager->getRepository(Post::class)->find($id);
+        $file = $request->files->get('image');
 
         if (!isset($post)) {
-            throw $this->createNotFoundException('Produkt nicht gefunden.');
+            throw $this->createNotFoundException('Post not found.');
+        }
+
+        $currentImage = $post->getImageName();
+        $imageManager->delete($currentImage);
+
+        if (isset($file)) {
+            $imageName = $imageManager->upload($file);
+            $post->setImageName($imageName);
         }
 
         $post->setTitle($title);

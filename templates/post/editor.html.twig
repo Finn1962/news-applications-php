@@ -24,8 +24,10 @@
       id="image"
       name="image"
       accept="image/*"
-      data-image-value="{{ asset('uploads/images/' ~ post.imageName) }}"
+      data-image-url="{{ asset('uploads/images/' ~ post.imageName) }}"
+      data-image-name="{{ post.imageName }}"
     />
+    <img src="{{ asset('uploads/images/' ~ post.imageName) }}" width="200" id="preview" />
 
     <input type="hidden" name="_token" value="{{ csrf_token('create-post-token') }}" />
 
