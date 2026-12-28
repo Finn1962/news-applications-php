@@ -108,14 +108,6 @@ final class PostController extends AbstractController
             throw $this->createNotFoundException('Post not found.');
         }
 
-        $currentImage = $post->getImageName();
-        $imageManager->delete($currentImage);
-
-        if (isset($file)) {
-            $imageName = $imageManager->upload($file);
-            $post->setImageName($imageName);
-        }
-
         $post->setTitle($title);
         $post->setContent($content);
 
@@ -126,6 +118,15 @@ final class PostController extends AbstractController
                 'errors' => $errorFormater->format($valErrors),
                 'oldInputs' => ['title' => $title, 'content' => $content],
             ]);
+        }
+
+        $currentImage = $post->getImageName();
+        $post->setImageName(null);
+        $imageManager->delete($currentImage);
+
+        if (isset($file)) {
+            $imageName = $imageManager->upload($file);
+            $post->setImageName($imageName);
         }
 
         try {

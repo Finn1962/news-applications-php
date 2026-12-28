@@ -27,7 +27,12 @@
       data-image-url="{{ asset('uploads/images/' ~ post.imageName) }}"
       data-image-name="{{ post.imageName }}"
     />
-    <img src="{{ asset('uploads/images/' ~ post.imageName) }}" width="200" id="preview" />
+
+    {% if post.imageName is not null %}
+      <img src="{{ asset('uploads/images/' ~ post.imageName) }}" width="200" id="preview" />
+    {% endif %}
+
+    <button type="button" id="remove_image_btn">Remove</button>
 
     <input type="hidden" name="_token" value="{{ csrf_token('create-post-token') }}" />
 
