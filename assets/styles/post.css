@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Newsreader:opsz,wght@6..72,400&display=swap');
+
+.bl-17 {
+    width: 100%;
+    display: block;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+.bl-17 :focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.bl-17__stage {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 50px 25px 0 25px;
+    max-width: var(--page-width);
+    margin-inline: auto;
+}
+
+.bl-17__slot {
+    container: card / inline-size;
+    width: 100%;
+}
+
+.bl-17__card {
+    position: relative;
+    display: grid;
+    gap: 0;
+    background: var(--bg-sec);
+    border: 1px solid var(--bd);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition:
+        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        translate 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease;
+}
+
+.bl-17__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    transition: scale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bl-17__body {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: clamp(1.1rem, 3cqi, 1.6rem);
+}
+
+.bl-17__title {
+    margin: 0;
+    font-size: clamp(1.1875rem, 4cqi, 1.625rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+}
+
+.bl-17__separator {
+    border: none;
+    height: 1px;
+    width: 100%;
+    background-color: var(--bd);
+}
+
+.bl-17__excerpt {
+    margin: 0;
+    font-size: clamp(0.9375rem, 2.6cqi, 1.0625rem);
+    line-height: 1.6;
+    color: var(--ink);
+    text-wrap: pretty;
+}
+
+@container card (min-width: 30rem) {
+    .bl-17__card {
+        grid-template-columns: 15rem minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .bl-17__media {
+        aspect-ratio: auto;
+        height: 100%;
+    }
+
+    .bl-17__body {
+        padding: clamp(1.25rem, 3cqi, 1.75rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bl-17 * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .bl-17__card {
+        border: 1px solid CanvasText;
+    }
+}

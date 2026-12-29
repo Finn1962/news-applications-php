@@ -5,12 +5,38 @@
 {% endblock %}
 
 {% block body %}
+  {% include 'snippets/navbar.html.twig' %}
+
   <a href="{{ path('app_home') }}">Back</a>
-  <h1>{{ post.title }}</h1>
-  <p>
-    {{ post.content }}
-  </p>
-  {% if post.imageName is not null %}
-    <img width="300" src="{{ asset('uploads/images/' ~ post.imageName) }}" />
-  {% endif %}
+
+  <div class="bl-17">
+    <div class="bl-17__stage">
+      <div class="bl-17__slot">
+        <article class="bl-17__card">
+          <div class="bl-17__media">
+            {% if post.imageName is not null %}
+              <img
+                src="{{ asset('uploads/images/' ~ post.imageName) }}"
+                alt="A notebook, laptop and coffee on a wooden desk"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            {% endif %}
+          </div>
+
+          <div class="bl-17__body">
+            <h2 class="bl-17__title">{{ post.title }}</h2>
+
+            <hr class="bl-17__separator" />
+
+            <p class="bl-17__excerpt">
+              {{ post.content }}
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
 {% endblock %}

@@ -5,17 +5,14 @@
 {% endblock %}
 
 {% block body %}
-  <a href="{{ path('app_login') }}">Login</a>
-  <a href="{{ path('app_register') }}">Register</a>
-  {% if is_granted('ROLE_ADMIN') %}
-    <a href="{{ path('app_post_new') }}">New Post</a>
-  {% endif %}
+  {% include 'snippets/navbar.html.twig' %}
 
-  <section class="msn-01" aria-label="Pinterest style pure CSS masonry gallery demo">
+  <section class="msn-01">
     <div class="msn-01__wall">
       {% for post in posts %}
         <article class="msn-01__pin">
-          <figure style="--ar:3/4;--img:url({{ asset('uploads/images/' ~ post.imageName) }})">
+          <figure>
+            <img src="{{ asset('uploads/images/' ~ post.imageName) }}" />
             <figcaption>
               {{ post.content|slice(0, 100) }}
             </figcaption>
@@ -53,7 +50,9 @@
             {% if is_granted('ROLE_ADMIN') %}
               <form class="msn-01__delete" method="POST" action="{{ path('app_post_delete') }}">
                 <input type="hidden" name="id" value="{{ post.id }}" />
-                <button type="submit" class="msn-01__btn">Delete</button>
+                <button type="submit" class="msn-01__btn">
+                  <img src="{{ asset('images/trash-fill.svg') }}" />
+                </button>
               </form>
             {% endif %}
           </figure>
