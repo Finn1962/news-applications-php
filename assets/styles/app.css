@@ -107,14 +107,22 @@
 
 .msn-01__edit {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: 75px;
+    right: 10px;
+    transform: translateY(-50%);
 }
 
-.msn-01__more,
-.msn-01__edit {
+.msn-01__delete {
+    position: absolute;
+    top: 100px;
+    right: 10px;
+    z-index: 2;
+}
+
+.msn-01__btn {
     z-index: 2;
     display: grid;
+    border: none;
     place-items: center;
     min-height: 38px;
     padding: 0 15px;
@@ -132,21 +140,17 @@
         background 0.2s;
 }
 
-.msn-01__pin:hover .msn-01__more,
-.msn-01__pin:focus-within .msn-01__more,
-.msn-01__pin:hover .msn-01__edit,
-.msn-01__pin:focus-within .msn-01__edit {
+.msn-01__pin:hover .msn-01__btn,
+.msn-01__pin:focus-within .msn-01__btn {
     opacity: 1;
     translate: 0 0;
 }
 
-.msn-01__more:hover,
-.msn-01__edit:hover {
+.msn-01__btn:hover {
     background: oklch(0.48 0.21 25);
 }
 
-.msn-01__more:focus-visible,
-.msn-01__edit:focus-visible {
+.msn-01__btn:focus-visible {
     outline: 2px solid oklch(0.99 0 0);
     outline-offset: 2px;
 }
@@ -186,8 +190,7 @@
 }
 
 @media (hover: none) {
-    .msn-01__more,
-    .msn-01__edit,
+    .msn-01__btn,
     .msn-01__pin figcaption {
         opacity: 1;
         translate: 0 0;

@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Post;
+use App\Repository\PostRepository;
 use App\Service\ImageManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -63,19 +64,8 @@ final class PostController extends AbstractController
             ]);
         }
 
-        try {
-            $entityManager->persist($post);
-            $entityManager->flush();
-        } catch (Throwable $e) {
-            $this->logger->error('---------- ERROR ----------', [
-                'error: ' => $e,
-            ]);
-
-            return $this->render('post/editor.html.twig', [
-                'errors' => ['Unkown error while creating the post.'],
-                'oldInputs' => ['title' => $title, 'content' => $content],
-            ]);
-        }
+        $entityManager->persist($post);
+        $entityManager->flush();
 
         return $this->redirectToRoute('app_home');
     }
@@ -129,18 +119,21 @@ final class PostController extends AbstractController
             $post->setImageName($imageName);
         }
 
-        try {
-            $entityManager->flush();
-        } catch (Throwable $e) {
-            $this->logger->error('---------- ERROR ----------', [
-                'error: ' => $e,
-            ]);
+        $entityManager->flush();
 
-            return $this->render('post/editor.html.twig', [
-                'errors' => ['Unkown error while updating the post.'],
-                'oldInputs' => ['title' => $title, 'content' => $content],
-            ]);
-        }
+        return $this->redirectToRoute('app_home');
+    }
+
+    #[Route('/', name: 'app_post_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(
+        PostRepository $postRepository,
+        EntityManagerInterface $entityManager,
+        Request $request,
+    ): Response {
+        $id = $request->request->get('id');
+        $post = $postRepository->find($id);
+        $entityManager->remove($post);
+        $entityManager->flush();
 
         return $this->redirectToRoute('app_home');
     }

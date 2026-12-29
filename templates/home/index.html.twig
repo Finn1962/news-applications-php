@@ -20,9 +20,23 @@
               {{ post.content|slice(0, 100) }}
             </figcaption>
 
+            <a
+              class="msn-01__btn msn-01__more"
+              href="{{
+              path(
+                'app_post',
+                {
+                  id: post.id
+                }
+              )
+              }}"
+            >
+              More
+            </a>
+
             {% if is_granted('ROLE_ADMIN') %}
               <a
-                class="msn-01__edit"
+                class="msn-01__btn msn-01__edit"
                 href="{{
                 path(
                   'app_post_edit',
@@ -36,19 +50,12 @@
               </a>
             {% endif %}
 
-            <a
-              class="msn-01__more"
-              href="{{
-              path(
-                'app_post',
-                {
-                  id: post.id
-                }
-              )
-              }}"
-            >
-              More
-            </a>
+            {% if is_granted('ROLE_ADMIN') %}
+              <form class="msn-01__delete" method="POST" action="{{ path('app_post_delete') }}">
+                <input type="hidden" name="id" value="{{ post.id }}" />
+                <button type="submit" class="msn-01__btn">Delete</button>
+              </form>
+            {% endif %}
           </figure>
           <h3>
             <a
