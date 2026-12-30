@@ -129,9 +129,14 @@ final class PostController extends AbstractController
         PostRepository $postRepository,
         EntityManagerInterface $entityManager,
         Request $request,
+        ImageManager $imageManager,
     ): Response {
         $id = $request->request->get('id');
         $post = $postRepository->find($id);
+
+        $currentImage = $post->getImageName();
+        $imageManager->delete($currentImage);
+
         $entityManager->remove($post);
         $entityManager->flush();
 
