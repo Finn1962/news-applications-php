@@ -69,6 +69,6 @@ final class RegisterController extends AbstractController
             ]);
         }
 
-        return $this->redirectToRoute('app_login');
+        return $this->redirectToRoute('app_login', ['username' => $user->getUsername()]);
     }
 }

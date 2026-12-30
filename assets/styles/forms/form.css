@@ -66,7 +66,7 @@
     font-weight: 600;
 }
 
-.frm-08 input:not([type='radio']):not([type='file']),
+.frm-08 input:not([type='radio']):not([type='file']):not([type='checkbox']),
 .frm-08 select,
 .frm-08 textarea {
     width: 100%;
@@ -78,6 +78,11 @@
     color: var(--ink);
     font: inherit;
     font-size: 1rem;
+}
+
+.frm-08 input[type='checkbox'] {
+    width: 20px;
+    accent-color: var(--acc);
 }
 
 .frm-08 textarea {
