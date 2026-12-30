@@ -18,10 +18,15 @@
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: 1.25rem;
-    padding: 50px 25px 0 25px;
+    gap: 25px;
+    padding: 25px 25px 0 25px;
     max-width: var(--page-width);
     margin-inline: auto;
+}
+
+.bl-17__back {
+    text-decoration: none;
+    color: var(--ink);
 }
 
 .bl-17__slot {
@@ -35,21 +40,22 @@
     gap: 0;
     background: var(--bg-sec);
     border: 1px solid var(--bd);
-    border-radius: 1.25rem;
+    border-radius: var(--border-radius);
     overflow: hidden;
-    transition:
-        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        translate 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.3s ease;
+    box-shadow: var(--box-shadow);
+}
+
+.bl-17__media {
+    width: 100%;
+    height: 100%;
 }
 
 .bl-17__media img {
-    display: block;
     width: 100%;
     height: 100%;
-    max-height: 350px;
     object-fit: cover;
-    transition: scale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    container-type: size;
+    container-name: galerie;
 }
 
 .bl-17__body {
@@ -66,13 +72,7 @@
     line-height: 1.15;
     letter-spacing: -0.028em;
     text-wrap: balance;
-}
-
-.bl-17__separator {
-    border: none;
-    height: 1px;
-    width: 100%;
-    background-color: var(--bd);
+    color: var(--acc);
 }
 
 .bl-17__excerpt {
@@ -83,7 +83,7 @@
     text-wrap: pretty;
 }
 
-@container card (min-width: 30rem) {
+@media (min-width: 768px) {
     .bl-17__card {
         grid-template-columns: 15rem minmax(0, 1fr);
         align-items: stretch;
@@ -96,18 +96,5 @@
 
     .bl-17__body {
         padding: clamp(1.25rem, 3cqi, 1.75rem);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bl-17 * {
-        transition: none !important;
-        animation: none !important;
-    }
-}
-
-@media (forced-colors: active) {
-    .bl-17__card {
-        border: 1px solid CanvasText;
     }
 }

@@ -5,36 +5,73 @@
 {% endblock %}
 
 {% block body %}
-  <form method="POST">
-    <label for="username">Username</label>
-    <input type="text" id="username" name="username" value="{{ oldInputs.username|default('') }}" />
+  {% include 'snippets/navbar.html.twig' %}
 
-    <label for="password">Password</label>
-    <input
-      type="password"
-      id="password"
-      name="password"
-      value="{{ oldInputs.password|default('') }}"
-    />
+  <form method="POST" class="frm-08">
+    <div class="frm-08__stage">
+      <a href="{{ path('app_home') }}" class="bl-17__back">← Back</a>
+      <div class="frm-08__card">
+        <div class="frm-08__body" role="form">
+          {% if errors is defined %}
+            <ul>
+              {% for error in errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
 
-    <label for="confirm_password">Confirm password</label>
-    <input
-      type="password"
-      id="confirm_password"
-      name="confirmPassword"
-      value="{{ oldInputs.confirmPassword|default('') }}"
-    />
+          <fieldset class="frm-08__step">
+            <legend tabindex="-1">
+              Register
+            </legend>
 
-    <input type="hidden" name="_token" value="{{ csrf_token('register-token') }}" />
+            <div class="frm-08__field">
+              <label for="username">Username</label>
+              <input
+                id="username"
+                type="text"
+                name="username"
+                value="{{ oldInputs.username|default('') }}"
+                required
+                min="1"
+                max="180"
+              />
+            </div>
 
-    <button type="submit">Create</button>
+            <div class="frm-08__grid">
+              <div class="frm-08__field">
+                <label for="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  value="{{ oldInputs.password|default('') }}"
+                  required
+                  minlength="8"
+                  maxlength="180"
+                />
+              </div>
+
+              <div class="frm-08__field">
+                <label for="confirm_password">Confirm password</label>
+                <input
+                  type="password"
+                  id="confirm_password"
+                  name="confirmPassword"
+                  value="{{ oldInputs.confirmPassword|default('') }}"
+                  required
+                  minlength="8"
+                  maxlength="180"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="frm-08__nav">
+            <button type="submit" class="frm-08__save">Create account</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </form>
-
-  {% if errors is defined %}
-    <ul>
-      {% for error in errors %}
-        <li>{{ error }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
 {% endblock %}

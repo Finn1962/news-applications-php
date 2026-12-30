@@ -24,7 +24,7 @@ security:
             form_login:
                 login_path: app_login
                 check_path: app_login
-                enable_csrf: true
+                enable_csrf: false
             remember_me:
                 secret: '%kernel.secret%'
                 lifetime: 604800

@@ -1,15 +1,23 @@
 <div class="nav-11">
   <div class="nav-11__topbar">
     <div class="nav-11__logo">
-      <a href="{{ path('app_home') }}">Nova<span>App</span></a>
+      <a href="{{ path('app_home') }}">News<span>App</span></a>
     </div>
 
     <div class="nav-11__links">
       {% if is_granted('ROLE_ADMIN') %}
         <a href="{{ path('app_post_new') }}">New Post</a>
       {% endif %}
-      <a href="{{ path('app_login') }}">Login</a>
-      <a href="{{ path('app_register') }}">Register</a>
+
+      {% if app.user %}
+        <a href="{{ path('app_logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ path('app_login') }}">Login</a>
+      {% endif %}
+
+      {% if app.user is null %}
+        <a href="{{ path('app_register') }}">Register</a>
+      {% endif %}
     </div>
   </div>
 </div>

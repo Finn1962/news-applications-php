@@ -3,11 +3,14 @@
     --ink: oklch(29.21% 0.02279 55.285);
     --ink-hover: oklch(0% 0 0);
     --bd: #e3e3de;
-    --acc: oklch(0.55 0.21 25);
-    --acc-hover: oklch(0.48 0.21 25);
+    --acc: oklch(61.163% 0.19387 20.628);
+    --acc-hover: oklch(55.469% 0.1819 20.817);
+    --on-acc: white;
     --bg: #f4f4f2;
     --bg-sec: #ffffff;
     --page-width: 800px;
+    --box-shadow: 0 0 20px 0px rgba(0, 0, 0, 0.1);
+    --border-radius: 0px;
 }
 
 body {
@@ -15,4 +18,5 @@ body {
     font-family: 'Poppins', system-ui, sans-serif;
     min-height: 100vh;
     padding-top: 60px;
+    padding-bottom: 50px;
 }

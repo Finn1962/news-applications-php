@@ -34,12 +34,6 @@ final class RegisterController extends AbstractController
         ValidatorInterface $validator,
         ValidationErrorFormatter $errorFormater,
     ): Response {
-        $submittedToken = (string) $request->request->get('_token');
-
-        if (!$this->isCsrfTokenValid('register-token', $submittedToken)) {
-            throw $this->createAccessDeniedException('CSRF token is invalid.');
-        }
-
         $dto = new RegisterDto(
             $request->request->get('username'),
             $request->request->get('password'),

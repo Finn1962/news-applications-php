@@ -24,10 +24,14 @@
 }
 
 .msn-01__pin {
+    border-radius: var(--border-radius);
     break-inside: avoid;
     margin-bottom: var(--gap);
     position: relative;
     transition: transform 0.3s;
+    background-color: var(--bg-sec);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
 }
 
 .msn-01__pin:hover {
@@ -36,10 +40,9 @@
 
 .msn-01__pin figure {
     position: relative;
-    border-radius: 16px;
+
     overflow: clip;
     max-height: 500px;
-    border: var(--bd) 1px solid;
 }
 
 .msn-01__pin figure img {
@@ -120,7 +123,7 @@
 
 .msn-01__delete {
     position: absolute;
-    top: 100px;
+    top: 105px;
     right: 10px;
     z-index: 2;
 }
@@ -132,7 +135,7 @@
     place-items: center;
     min-height: 38px;
     padding: 0 15px;
-    border-radius: 99px;
+    border-radius: var(--border-radius);
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
@@ -162,14 +165,19 @@
 }
 
 .msn-01__pin h3 {
-    margin-top: 9px;
+    margin-top: 15px;
+    margin-left: 15px;
+    margin-bottom: 20px;
     font-size: 14px;
     line-height: 1.35;
     letter-spacing: -0.01em;
 }
 
 .msn-01__link {
-    color: inherit;
+    color: var(--acc);
+    font-weight: 700;
+    font-size: 1rem;
+    display: block;
     text-decoration: none;
 }
 

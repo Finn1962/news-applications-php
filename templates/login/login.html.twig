@@ -5,55 +5,57 @@
 {% endblock %}
 
 {% block body %}
-  <form method="post">
-    {% if app.user %}
-      <div class="mb-3">
-        You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+  {% include 'snippets/navbar.html.twig' %}
+
+  <form method="post" class="frm-08">
+    <div class="frm-08__stage">
+      <a href="{{ path('app_home') }}" class="bl-17__back">← Back</a>
+      <div class="frm-08__card">
+        <div class="frm-08__body" role="form">
+          {% if errors is defined %}
+            <ul>
+              {% for error in errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          <fieldset class="frm-08__step">
+            <legend tabindex="-1">
+              Login
+            </legend>
+
+            <div class="frm-08__field">
+              <label for="username">Username</label>
+              <input
+                id="username"
+                type="text"
+                name="_username"
+                value="{{ last_username }}"
+                minlength="1"
+                maxlength="255"
+                required
+              />
+            </div>
+
+            <div class="frm-08__field">
+              <label for="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                name="_password"
+                minlength="1"
+                maxlength="255"
+                required
+              />
+            </div>
+          </fieldset>
+
+          <div class="frm-08__nav">
+            <button type="submit" class="frm-08__save">Sign in</button>
+          </div>
+        </div>
       </div>
-    {% endif %}
-
-    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-
-    <label for="username">Username</label>
-    <input
-      type="text"
-      value="{{ last_username }}"
-      name="_username"
-      id="username"
-      class="form-control"
-      autocomplete="username"
-      required
-      autofocus
-    />
-
-    <label for="password">Password</label>
-    <input
-      type="password"
-      name="_password"
-      id="password"
-      class="form-control"
-      autocomplete="current-password"
-      required
-    />
-
-    <input
-      type="hidden"
-      name="_csrf_token"
-      data-controller="csrf-protection"
-      value="{{ csrf_token('authenticate') }}"
-    />
-
-    <input type="checkbox" name="_remember_me" id="_remember_me" />
-    <label for="_remember_me">Remember me</label>
-
-    <button class="btn btn-lg btn-primary" type="submit">Sign in</button>
-
-    {% if errors is defined %}
-      <ul>
-        {% for error in errors %}
-          <li>{{ error }}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
+    </div>
   </form>
 {% endblock %}

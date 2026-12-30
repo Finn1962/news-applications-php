@@ -5,45 +5,127 @@
 {% endblock %}
 
 {% block body %}
-  <form method="POST" enctype="multipart/form-data">
-    <label for="title">Title</label>
-    <input
-      type="text"
-      id="title"
-      name="title"
-      value="{{ post.title|default(oldInputs.title|default('')) }}"
-    />
+  {% set currentPath = app.request.pathinfo %}
 
-    <label for="content">Content</label>
-    {# prettier-ignore #}
-    <textarea id="content" name="content">{{ post.content|default(oldInputs.content|default('')) }}</textarea>
+  {% include 'snippets/navbar.html.twig' %}
 
-    <label for="image">Image</label>
-    <input
-      type="file"
-      id="image"
-      name="image"
-      accept="image/*"
-      data-image-url="{{ asset('uploads/images/' ~ post.imageName ?? null) }}"
-      data-image-name="{{ post.imageName ?? null }}"
-    />
+  <form method="POST" enctype="multipart/form-data" class="frm-08">
+    <div class="frm-08__stage">
+      <a href="{{ path('app_home') }}" class="bl-17__back">← Back</a>
+      <div class="frm-08__card">
+        <div class="frm-08__body" role="form">
+          {% if errors is defined %}
+            <ul>
+              {% for error in errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
 
-    {% if post.imageName is defined and post.imageName is not null %}
-      <img src="{{ asset('uploads/images/' ~ post.imageName) }}" width="200" id="preview" />
-    {% endif %}
+          <fieldset class="frm-08__step">
+            <legend tabindex="-1">
+              {% if '/post/new' in currentPath %}
+                New post
+              {% else %}
+                Edit post
+              {% endif %}
+            </legend>
 
-    <button type="button" id="remove_image_btn">Remove</button>
+            <div class="frm-08__field">
+              <label for="title">Title</label>
+              <input
+                id="title"
+                type="text"
+                name="title"
+                value="{{ post.title|default(oldInputs.title|default('')) }}"
+                minlength="1"
+                maxlength="255"
+                required
+              />
+            </div>
 
-    <input type="hidden" name="_token" value="{{ csrf_token('create-post-token') }}" />
+            <div class="frm-08__field">
+              <label for="content">Content</label>
+              {# prettier-ignore #}
+              <textarea id="content" name="content" >{{ post.content|default(oldInputs.content|default('')) }}</textarea>
+            </div>
 
-    <button type="submit">Save</button>
+            <div class="frm-08__image">
+              <label>
+                <input
+                  type="file"
+                  id="image"
+                  accept="image/*"
+                  name="image"
+                  hidden
+                  data-image-url="{{
+                  post is defined
+                    ? asset('uploads/images/' ~ post.imageName)
+                    : null
+                  }}"
+                  data-image-name="{{ post.imageName ?? null }}"
+                  required
+                />
 
-    {% if errors is defined %}
-      <ul>
-        {% for error in errors %}
-          <li>{{ error }}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
+                <div class="frm-08__image-hint">
+                  <b>Upload your image</b>
+                  <span>jpeg, jpg, png, wepb or svg · max 3 MB</span>
+                </div>
+
+                <img
+                  src="{{ post is defined ? asset('uploads/images/' ~ post.imageName) : '#' }}"
+                  id="preview"
+                />
+              </label>
+
+              <button type="button" id="remove_image_btn" class="frm-08__remove">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  class="bi bi-x"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div class="frm-08__grid">
+              <div class="frm-08__field">
+                <label for="image_focus_x">Image focus x position</label>
+                <input
+                  type="number"
+                  id="image_focus_x"
+                  name="image_focus_x"
+                  min="0"
+                  max="100"
+                  value="{{ post.imageFocusX ?? '50' }}"
+                  required
+                />
+              </div>
+
+              <div class="frm-08__field">
+                <label for="image_focus_y">Image focus y position</label>
+                <input
+                  type="number"
+                  id="image_focus_y"
+                  name="image_focus_y"
+                  min="0"
+                  max="100"
+                  value="{{ post.imageFocusY ?? '50' }}"
+                  required
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="frm-08__nav">
+            <button type="submit" class="frm-08__save">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </form>
 {% endblock %}

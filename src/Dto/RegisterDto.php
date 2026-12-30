@@ -17,7 +17,7 @@ final readonly class RegisterDto
         #[Assert\NotBlank(normalizer: 'trim', message: 'Password is required.')] #[Assert\Length(
             min: 8,
             max: 255,
-            minMessage: 'Password must be at least two characters long.',
+            minMessage: 'Password must be at least eight characters long.',
             maxMessage: 'The password can be a maximum of 255 characters long.',
         )]
         public ?string $password,

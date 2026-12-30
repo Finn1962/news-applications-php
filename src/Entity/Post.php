@@ -17,6 +17,12 @@ class Post
 
     #[ORM\Column(length: 255, type: Types::STRING, nullable: false)]
     #[Assert\NotBlank(normalizer: 'trim', message: 'Title is requiered.')]
+    #[Assert\Length(
+        min: 1,
+        max: 255,
+        minMessage: 'The title must be at least one character long.',
+        maxMessage: 'The title may be a maximum of 255 characters long.',
+    )]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: false)]
@@ -24,6 +30,22 @@ class Post
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $imageName = null;
+
+    #[Assert\Range(
+        min: 0,
+        max: 100,
+        notInRangeMessage: 'Invalid focus value for the image on the x-axis.',
+    )]
+    #[ORM\Column(nullable: true)]
+    private ?int $imageFocusX = null;
+
+    #[Assert\Range(
+        min: 0,
+        max: 100,
+        notInRangeMessage: 'Invalid focus value for the image on the y-axis.',
+    )]
+    #[ORM\Column(nullable: true)]
+    private ?int $imageFocusY = null;
 
     public function getId(): ?int
     {
@@ -62,6 +84,30 @@ class Post
     public function setImageName(?string $imageName): static
     {
         $this->imageName = $imageName;
+
+        return $this;
+    }
+
+    public function getImageFocusX(): ?int
+    {
+        return $this->imageFocusX;
+    }
+
+    public function setImageFocusX(?int $imageFocusX): static
+    {
+        $this->imageFocusX = $imageFocusX;
+
+        return $this;
+    }
+
+    public function getImageFocusY(): ?int
+    {
+        return $this->imageFocusY;
+    }
+
+    public function setImageFocusY(?int $imageFocusY): static
+    {
+        $this->imageFocusY = $imageFocusY;
 
         return $this;
     }

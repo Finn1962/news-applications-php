@@ -36,19 +36,17 @@ final class PostController extends AbstractController
         ValidationErrorFormatter $errorFormater,
         ImageManager $imageManager,
     ): Response {
-        $submittedToken = (string) $request->request->get('_token');
-
-        if (!$this->isCsrfTokenValid('create-post-token', $submittedToken)) {
-            throw $this->createAccessDeniedException('CSRF token is invalid.');
-        }
-
         $title = $request->request->get('title');
         $content = $request->request->get('content');
         $file = $request->files->get('image');
+        $imageFocusX = (int) $request->files->get('image_focus_x');
+        $imageFocusY = (int) $request->files->get('image_focus_y');
 
         $post = new Post();
         $post->setTitle($title);
         $post->setContent($content);
+        $post->setImageFocusX($imageFocusX);
+        $post->setImageFocusY($imageFocusY);
 
         if (isset($file)) {
             $imageName = $imageManager->upload($file);
@@ -92,6 +90,8 @@ final class PostController extends AbstractController
     ): Response {
         $title = $request->request->get('title');
         $content = $request->request->get('content');
+        $imageFocusX = $request->request->get('image_focus_x');
+        $imageFocusY = $request->request->get('image_focus_y');
         $file = $request->files->get('image');
 
         if (!isset($post)) {
@@ -100,6 +100,8 @@ final class PostController extends AbstractController
 
         $post->setTitle($title);
         $post->setContent($content);
+        $post->setImageFocusX($imageFocusX);
+        $post->setImageFocusY($imageFocusY);
 
         $valErrors = $validator->validate($post);
 
