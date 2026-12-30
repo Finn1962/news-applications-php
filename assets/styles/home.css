@@ -18,7 +18,7 @@
 }
 
 .msn-01__wall {
-    columns: 400px;
+    columns: 300px;
     column-gap: var(--gap);
     padding: clamp(16px, 3cqi, 28px);
 }
