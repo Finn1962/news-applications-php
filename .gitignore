@@ -21,7 +21,3 @@
 /assets/vendor/
 ###< symfony/asset-mapper ###
 
-# Own rules
-/public/uploads/**
-!/public/uploads/**/
-!**/.gitkeep
